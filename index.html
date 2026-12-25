@@ -147,7 +147,7 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 </head>
 <body>
 <header>
-  <h1>Soru Defteri <span class="ver" id="ver">v1.4</span></h1>
+  <h1>Soru Defteri <span class="ver" id="ver">v1.4.1</span></h1>
   <button class="hbtn" id="btnTheme" title="Gece / Gündüz">🌙</button>
   <button class="hbtn" id="btnShare" title="Paylaş">📤</button>
 </header>
@@ -321,11 +321,11 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION='1.4';
+const VERSION='1.4.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 $('#ver').textContent='v'+VERSION;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Tema & paylaş ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;$('#btnTheme').textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('sd_theme',t)}catch(e){}}
@@ -367,8 +367,8 @@ function renderList(){
   if(!Q.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">📭 Defter boş.<br><br>“Yeni Soru” ile ilk sorunu ekle.</div>';return;}
   if(!L.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">Filtreye uyan soru yok.</div>';return;}
   $('#list').innerHTML=L.map(q=>`<div class="qc ${q.ogrenildi?'learned':''}">
-    <input type="checkbox" class="sel" data-id="${q.id}" ${selected.has(q.id)?'checked':''}>
-    <div class="im" data-open="${q.id}"><img src="${urlOf(q)}" alt="" loading="lazy"></div>
+    <input type="checkbox" class="sel" data-id="${esc(q.id)}" ${selected.has(q.id)?'checked':''}>
+    <div class="im" data-open="${esc(q.id)}"><img src="${urlOf(q)}" alt="" loading="lazy"></div>
     <div class="inf"><b>${esc(q.ders||'Ders yok')}</b>${esc(q.konu||'')}
     <div style="margin-top:3px">${q.ogrenildi?'<span class="badge b-o">Öğrenildi</span>':`<span class="badge ${q.durum==='Boş'?'b-b':'b-y'}">${esc(q.durum)}</span>`}${q.cevap?'<span class="muted">Cevap: '+esc(q.cevap)+'</span>':''}</div></div></div>`).join('');
 }
@@ -773,7 +773,7 @@ $('#btnExport').onclick=async()=>{
 $('#btnImport').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const j=JSON.parse(await f.text());let n=0;for(const q of (j.sorular||[])){const blob=await (await fetch(q.img)).blob();await DB.put({...q,img:blob});n++;}await reload();toast(n+' soru yüklendi');}
+  try{const j=JSON.parse(await f.text());let n=0;for(const q of (j.sorular||[])){if(!q||typeof q.img!=='string'||!q.img.startsWith('data:image/')||!/^[A-Za-z0-9_-]{1,40}$/.test(String(q.id)))continue;const blob=await (await fetch(q.img)).blob();await DB.put({...q,id:String(q.id),img:blob});n++;}await reload();toast(n+' soru yüklendi');}
   catch(err){alert('Yedek okunamadı: '+err.message);}
 };
 
