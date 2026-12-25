@@ -97,18 +97,64 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:16px}
   .page:last-child{page-break-after:auto;break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* ===== iPhone tarzı görünüm: yüzen cam sekmeler · Mehmet Karadeniz, 2026-2027 =====
+   Yalnız görünüm katmanı; yukarıdaki kuralları ezer, işlevlere dokunmaz. */
+@media screen{
+:root{--bg:#eeeef8;--card:#fff;--text:#14132b;--muted:#66647f;--line:#e2e1f0;--pri:#4a3fd0;--pri2:#5145dd;--chip:#e9e7fb;--shadow:none}
+[data-theme="dark"]{--bg:#0b0a14;--card:#1b1a28;--text:#f3f2ff;--muted:#a19fb8;--line:#302e42;--pri:#aaa1ff;--pri2:#6a5ef0;--chip:#2a2740;--shadow:none}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:none;color:var(--text);box-shadow:none;position:static;padding:calc(18px + env(safe-area-inset-top)) 20px 8px}
+header h1{font-size:32px;font-weight:800;letter-spacing:-.9px;white-space:nowrap}
+header .ver{background:none;padding:0;font-size:13px;opacity:.6;letter-spacing:0}
+.hbtn{width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--pri);display:grid;place-items:center;padding:0}
+#btnTheme{font-size:0!important;position:relative}#btnTheme::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat}
+[data-theme="dark"] #btnTheme{font-size:0!important;position:relative}[data-theme="dark"] #btnTheme::before{content:"";position:absolute;inset:0;margin:auto;width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat}
+#btnShare{font-size:0!important;position:relative}#btnShare::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat}
+main{padding:8px 16px calc(120px + env(safe-area-inset-bottom))}
+/* İmza: altta yüzen cam sekme çubuğu */
+nav{position:fixed;top:auto;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 32px));padding:5px;gap:0;border:0;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),0 10px 34px -6px rgba(40,34,110,.38);z-index:30}
+[data-theme="dark"] nav{background:rgba(44,41,66,.78);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),0 10px 34px -6px #000}
+nav button{border-radius:999px;padding:8px 4px 7px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text)}
+nav button::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+nav button[data-tab=tabDefter]{--i:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z%22/%3E%3Cpath d=%22M9 3v18M12.5 8H16M12.5 12H16%22/%3E%3C/svg%3E')}nav button[data-tab=tabYeni]{--i:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5v14M5 12h14%22/%3E%3C/svg%3E')}nav button[data-tab=tabCikti]{--i:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 8V3h10v5M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17%22/%3E%3Cpath d=%22M7 14h10v7H7z%22/%3E%3C/svg%3E')}
+nav button.on{background:var(--chip);color:var(--pri)}
+.card{border:0;border-radius:26px;padding:18px;margin-bottom:16px}
+.card>b{font-size:20px;letter-spacing:-.4px;font-weight:700}
+.btn{border:0;background:var(--chip);color:var(--pri);border-radius:999px;padding:12px 18px;font-size:15px}
+.btn.big{border-radius:22px;padding:22px 14px;font-size:17px}
+.btn.on{box-shadow:inset 0 0 0 2px var(--pri2)}
+label.f{font-size:14px;font-weight:500;margin:12px 0 6px}
+input[type=text],input[type=search],select,textarea{border:0;border-radius:14px;padding:12px 14px;font-size:17px}
+input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
+.muted{font-size:15px}
+.steps{background:var(--chip);border-radius:12px;padding:3px;gap:0}
+.steps span{background:none;border-radius:10px;padding:8px;font-size:13px}
+.steps span.on{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#cropWrap,#cleanWrap,#previewBox{border-radius:20px;border:0}
+.list{gap:14px}
+.qc{border:0;border-radius:22px}
+.qc .im{height:130px}.qc .inf{padding:10px 14px 12px;font-size:13px}.qc .inf b{font-size:15px}
+.qc .sel{top:10px;left:10px;accent-color:#5145dd}
+.badge{border-radius:999px;padding:3px 9px}
+.empty{padding:34px 10px 30px;font-size:17px}
+.modal{background:rgba(10,8,30,.4)}
+.modal .box{border-radius:30px 30px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.modal .box img{border:0;border-radius:18px}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom));border-radius:999px;padding:12px 20px}
+.row:has(>.btn.big){align-items:stretch}.btn.big{padding:26px 12px}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>📒 Soru Defteri <span class="ver" id="ver">v1.3.1</span></h1>
+  <h1>Soru Defteri <span class="ver" id="ver">v1.4</span></h1>
   <button class="hbtn" id="btnTheme" title="Gece / Gündüz">🌙</button>
   <button class="hbtn" id="btnShare" title="Paylaş">📤</button>
 </header>
 <nav>
-  <button data-tab="tabDefter" class="on">📚 Defter</button>
-  <button data-tab="tabYeni">➕ Yeni Soru</button>
-  <button data-tab="tabCikti">🖨️ Çıktı</button>
+  <button data-tab="tabDefter" class="on">Defter</button>
+  <button data-tab="tabYeni">Yeni Soru</button>
+  <button data-tab="tabCikti">Çıktı</button>
 </nav>
 
 <main>
@@ -127,9 +173,9 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:16px}
       <span class="muted" id="cnt"></span>
     </div>
     <div class="row" style="margin-top:8px">
-      <button class="btn" id="selAll">☑️ Görünenleri seç</button>
+      <button class="btn" id="selAll">Görünenleri seç</button>
       <button class="btn" id="selNone">Seçimi temizle</button>
-      <button class="btn pri" id="selPrint">🖨️ Seçilenleri yazdır</button>
+      <button class="btn pri" id="selPrint">Seçilenleri yazdır</button>
     </div>
   </div>
   <div class="list" id="list"></div>
@@ -137,8 +183,8 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:16px}
     <b>Yedekleme</b>
     <p class="muted" style="margin:6px 0 10px">Sorular bu cihazın tarayıcısında saklanır. Telefon değiştirirken veya tarayıcı verisini silmeden önce yedek al.</p>
     <div class="row">
-      <button class="btn" id="btnExport">⬇️ Yedeği indir</button>
-      <button class="btn" id="btnImport">⬆️ Yedekten yükle</button>
+      <button class="btn" id="btnExport">Yedeği indir</button>
+      <button class="btn" id="btnImport">Yedekten yükle</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
   </div>
@@ -150,8 +196,8 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:16px}
     <b>Soruyu ekle</b>
     <p class="muted">Test kitabındaki soruyu dik ve iyi ışıkta çek. Gölge ve kurşun kalem izleri sonraki adımda temizlenir.</p>
     <div class="row">
-      <button class="btn pri big" id="btnCam">📷 Fotoğraf çek</button>
-      <button class="btn big" id="btnGal">🖼️ Galeriden seç</button>
+      <button class="btn pri big" id="btnCam">Fotoğraf çek</button>
+      <button class="btn big" id="btnGal">Galeriden seç</button>
     </div>
     <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
     <input type="file" id="inGal" accept="image/*" hidden>
@@ -275,7 +321,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:16px}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION='1.3.1';
+const VERSION='1.4';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 $('#ver').textContent='v'+VERSION;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
@@ -318,7 +364,7 @@ function renderList(){
   $('#fltDers').innerHTML='<option value="">Tüm dersler</option>'+dersler.map(d=>`<option ${d===cur?'selected':''}>${esc(d)}</option>`).join('');
   const L=filtered();
   $('#cnt').textContent=`${L.length} soru · ${selected.size} seçili`;
-  if(!Q.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">📭 Defter boş.<br><br>“➕ Yeni Soru” ile ilk sorunu ekle.</div>';return;}
+  if(!Q.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">📭 Defter boş.<br><br>“Yeni Soru” ile ilk sorunu ekle.</div>';return;}
   if(!L.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">Filtreye uyan soru yok.</div>';return;}
   $('#list').innerHTML=L.map(q=>`<div class="qc ${q.ogrenildi?'learned':''}">
     <input type="checkbox" class="sel" data-id="${q.id}" ${selected.has(q.id)?'checked':''}>
