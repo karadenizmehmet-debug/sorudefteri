@@ -142,12 +142,21 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 .modal .box img{border:0;border-radius:18px}
 .toast{bottom:calc(100px + env(safe-area-inset-bottom));border-radius:999px;padding:12px 20px}
 .row:has(>.btn.big){align-items:stretch}.btn.big{padding:26px 12px}
+/* ===== Defter yaprağı: ekran, kareli bir soru defteri gibi görünür · Mehmet Karadeniz, 2026-2027 ===== */
+:root{--kare:rgba(74,63,208,.09);--kagit:#fffefb;--marj:#e5576b}[data-theme="dark"]{--kare:rgba(170,161,255,.09);--kagit:#17162a;--marj:#ff8d9b}
+.yaprak{position:relative;border-radius:8px 28px 28px 8px;padding:26px 22px 26px 62px;margin:0 0 18px;background:linear-gradient(var(--kare) 1px,transparent 1px) 0 -1px/22px 22px,linear-gradient(90deg,var(--kare) 1px,transparent 1px) -1px 0/22px 22px,var(--kagit);box-shadow:0 18px 36px -22px rgba(40,34,110,.55)}
+.yaprak::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:1.5px;background:var(--marj);opacity:.7}
+.yaprak::after{content:"";position:absolute;left:14px;top:22px;bottom:22px;width:16px;background:radial-gradient(circle at 8px 8px,var(--bg) 7px,transparent 7.5px) 0 0/16px 44px repeat-y}
+.yaprak h2{margin:0 0 6px;font-size:25px;line-height:1.15;letter-spacing:-.6px}.yaprak p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.45}
+.yaprak .kare{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;padding:18px;background:var(--pri2);color:#fff;font:inherit;font-size:18px;font-weight:700;text-align:left;cursor:pointer}.yaprak .kare+.kare{margin-top:10px;background:var(--chip);color:var(--pri)}.yaprak .kare svg{width:30px;height:30px;flex:none}
+#bosDefter[hidden],body.bos #doluDefter{display:none}
+.qc .im{background:linear-gradient(rgba(74,63,208,.09) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(74,63,208,.09) 1px,transparent 1px) 0 0/16px 16px,#fff}
 }
 </style>
 </head>
 <body>
 <header>
-  <h1>Soru Defteri <span class="ver" id="ver">v1.4.1</span></h1>
+  <h1>Soru Defteri <span class="ver" id="ver">v1.5</span></h1>
   <button class="hbtn" id="btnTheme" title="Gece / Gündüz">🌙</button>
   <button class="hbtn" id="btnShare" title="Paylaş">📤</button>
 </header>
@@ -160,7 +169,13 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 <main>
 <!-- DEFTER -->
 <section class="tab on" id="tabDefter">
-  <div class="card">
+  <div class="yaprak" id="bosDefter" hidden>
+    <h2>Yanlış yaptığın soruyu buraya yapıştır</h2>
+    <p>Sorunun fotoğrafını çek. Gölgeyi ve kalem izlerini siler, sonra defterinden tekrar çözersin.</p>
+    <button type="button" class="kare" data-kay="btnCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf çek</button>
+    <button type="button" class="kare" data-kay="btnGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.4" cy="9.6" r="1.6"/><path d="m3.5 17 5-4.5 3.5 3 3-2.5 5.5 4"/></svg>Galeriden seç</button>
+  </div>
+  <div id="doluDefter"><div class="card">
     <div class="grid2">
       <div><label class="f">Ders</label><select id="fltDers"></select></div>
       <div><label class="f">Durum</label>
@@ -178,7 +193,7 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
       <button class="btn pri" id="selPrint">Seçilenleri yazdır</button>
     </div>
   </div>
-  <div class="list" id="list"></div>
+  <div class="list" id="list"></div></div>
   <div class="card" style="margin-top:14px">
     <b>Yedekleme</b>
     <p class="muted" style="margin:6px 0 10px">Sorular bu cihazın tarayıcısında saklanır. Telefon değiştirirken veya tarayıcı verisini silmeden önce yedek al.</p>
@@ -192,13 +207,11 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 
 <!-- YENİ SORU -->
 <section class="tab" id="tabYeni">
-  <div id="pickBox" class="card">
-    <b>Soruyu ekle</b>
-    <p class="muted">Test kitabındaki soruyu dik ve iyi ışıkta çek. Gölge ve kurşun kalem izleri sonraki adımda temizlenir.</p>
-    <div class="row">
-      <button class="btn pri big" id="btnCam">Fotoğraf çek</button>
-      <button class="btn big" id="btnGal">Galeriden seç</button>
-    </div>
+  <div id="pickBox" class="yaprak">
+    <h2>Yeni soru</h2>
+    <p>Test kitabındaki soruyu dik ve iyi ışıkta çek. Gölge ve kurşun kalem izleri sonraki adımda temizlenir.</p>
+      <button class="kare" id="btnCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf çek</button>
+      <button class="kare" id="btnGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.4" cy="9.6" r="1.6"/><path d="m3.5 17 5-4.5 3.5 3 3-2.5 5.5 4"/></svg>Galeriden seç</button>
     <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
     <input type="file" id="inGal" accept="image/*" hidden>
   </div>
@@ -321,7 +334,7 @@ input[type=checkbox],input[type=range]{accent-color:var(--pri2)}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION='1.4.1';
+const VERSION='1.5';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 $('#ver').textContent='v'+VERSION;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
@@ -362,6 +375,7 @@ function filtered(){
 function renderList(){
   const cur=$('#fltDers').value;const dersler=[...new Set(Q.map(q=>q.ders).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
   $('#fltDers').innerHTML='<option value="">Tüm dersler</option>'+dersler.map(d=>`<option ${d===cur?'selected':''}>${esc(d)}</option>`).join('');
+  $('#bosDefter').hidden=!!Q.length;document.body.classList.toggle('bos',!Q.length);
   const L=filtered();
   $('#cnt').textContent=`${L.length} soru · ${selected.size} seçili`;
   if(!Q.length){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">📭 Defter boş.<br><br>“Yeni Soru” ile ilk sorunu ekle.</div>';return;}
@@ -376,6 +390,7 @@ $('#list').addEventListener('change',e=>{if(e.target.classList.contains('sel')){
 $('#list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openDetail(o.dataset.open);});
 ['#fltDers','#fltDurum','#fltOgr'].forEach(s=>$(s).onchange=renderList);$('#fltAra').oninput=renderList;
 $('#selAll').onclick=()=>{filtered().forEach(q=>selected.add(q.id));renderList();};
+document.querySelectorAll('[data-kay]').forEach(b=>b.onclick=()=>{showTab('tabYeni');$('#'+b.dataset.kay).click();});
 $('#selNone').onclick=()=>{selected.clear();renderList();};
 $('#selPrint').onclick=()=>{if(!selected.size){toast('Önce soru seç');return;}$('#pScope').value='sel';showTab('tabCikti');};
 function fillDatalists(){
